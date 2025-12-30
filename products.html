@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produk - Toko Buah Online</title>
+    <meta name="description" content="Koleksi lengkap buah segar berkualitas tinggi dengan harga terbaik">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'bounce-subtle': 'bounceSubtle 2s infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounceSubtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-fade-in { animation: fadeIn 0.5s ease-in-out; }
+        .animate-slide-up { animation: slideUp 0.6s ease-out; }
+        .animate-bounce-subtle { animation: bounceSubtle 2s infinite; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-emerald-50 font-sans min-h-screen">
+    <!-- Header -->
+    <header class="fresh-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <a href="index.html" class="flex items-center space-x-2 hover:opacity-80 transition">
+                        <i class="fas fa-leaf text-2xl"></i>
+                        <h1 class="text-2xl font-bold">Toko Buah Online</h1>
+                    </a>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="index.html" class="hover:text-green-200 transition">Beranda</a>
+                    <a href="#products" class="hover:text-green-200 transition text-yellow-300">Produk</a>
+                    <a href="#categories" class="hover:text-green-200 transition">Kategori</a>
+                    <a href="#subscription" class="hover:text-green-200 transition">Langganan</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <button id="cartBtn" class="relative">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </button>
+                    <div id="userMenu" class="hidden flex items-center space-x-2">
+                        <span id="userName" class="text-sm"></span>
+                        <button id="logoutBtn" class="bg-red-500 text-white px-3 py-1 rounded-lg hover:bg-red-600 transition text-sm">
+                            <i class="fas fa-sign-out-alt mr-1"></i>Keluar
+                        </button>
+                    </div>
+                    <a href="login.html" id="loginBtn" class="bg-white text-green-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition inline-block">
+                        <i class="fas fa-user mr-2"></i>Masuk
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filters and Search -->
+    <section class="py-8 bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <!-- Search -->
+                <div class="flex-1 max-w-md">
+                    <div class="relative">
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Cari buah..."
+                            class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                        >
+                        <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="flex items-center space-x-4">
+                    <select id="categoryFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        <option value="">Semua Kategori</option>
+                        <option value="lokal">Buah Lokal</option>
+                        <option value="import">Buah Import</option>
+                        <option value="potong">Buah Potong</option>
+                        <option value="jus">Jus Buah</option>
+                        <option value="paket">Paket Hemat</option>
+                    </select>
+
+                    <select id="sortFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        <option value="name">Urutkan: Nama</option>
+                        <option value="price-low">Harga: Rendah ke Tinggi</option>
+                        <option value="price-high">Harga: Tinggi ke Rendah</option>
+                        <option value="rating">Rating Tertinggi</option>
+                    </select>
+
+                    <!-- Admin Button -->
+                    <button id="adminBtn" class="hidden bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                        <i class="fas fa-cog mr-2"></i>Kelola Produk
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold">Koleksi Buah Segar</h2>
+                <div id="productCount" class="text-gray-600">Memuat produk...</div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+
+            <!-- Loading -->
+            <div id="loading" class="text-center py-12">
+                <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-green-600"></div>
+                <p class="mt-4 text-gray-600">Memuat produk...</p>
+            </div>
+
+            <!-- No Products -->
+            <div id="noProducts" class="hidden text-center py-12">
+                <i class="fas fa-search text-6xl text-gray-300 mb-4"></i>
+                <h3 class="text-xl font-semibold text-gray-600 mb-2">Produk Tidak Ditemukan</h3>
+                <p class="text-gray-500">Coba ubah kata kunci pencarian atau filter kategori</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+                <div id="productDetails">
+                    <!-- Product details will be loaded here -->
+                </div>
+                <button id="closeProductModal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Product Modal (Admin Only) -->
+    <div id="productFormModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl p-8 max-w-lg w-full max-h-[90vh] overflow-y-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 id="modalTitle" class="text-2xl font-bold">Tambah Produk Baru</h3>
+                    <button id="closeProductFormModal" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+
+                <form id="productForm" class="space-y-4">
+                    <input type="hidden" id="productId">
+
+                    <div>
+                        <label for="productName" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-tag mr-1 text-green-600"></i>Nama Produk
+                        </label>
+                        <input
+                            type="text"
+                            id="productName"
+                            name="name"
+                            required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200"
+                            placeholder="Contoh: Apel Fuji"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="productCategory" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-list mr-1 text-green-600"></i>Kategori
+                        </label>
+                        <select id="productCategory" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200" required>
+                            <option value="">Pilih Kategori</option>
+                            <option value="lokal">Buah Lokal</option>
+                            <option value="import">Buah Import</option>
+                            <option value="potong">Buah Potong</option>
+                            <option value="jus">Jus Buah</option>
+                            <option value="paket">Paket Hemat</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="productPrice" class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-money-bill mr-1 text-green-600"></i>Harga (Rp)
+                            </label>
+                            <input
+                                type="number"
+                                id="productPrice"
+                                name="price"
+                                required
+                                min="0"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200"
+                                placeholder="25000"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="productStock" class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-boxes mr-1 text-green-600"></i>Stok
+                            </label>
+                            <input
+                                type="number"
+                                id="productStock"
+                                name="stock"
+                                required
+                                min="0"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200"
+                                placeholder="50"
+                            >
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="productDescription" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-align-left mr-1 text-green-600"></i>Deskripsi
+                        </label>
+                        <textarea
+                            id="productDescription"
+                            name="description"
+                            rows="3"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200"
+                            placeholder="Deskripsikan produk ini..."
+                        ></textarea>
+                    </div>
+
+                    <div>
+                        <label for="productImage" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-image mr-1 text-green-600"></i>URL Gambar
+                        </label>
+                        <input
+                            type="url"
+                            id="productImage"
+                            name="image"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200"
+                            placeholder="https://example.com/image.jpg"
+                        >
+                    </div>
+
+                    <div class="flex items-center space-x-4 pt-4">
+                        <button
+                            type="submit"
+                            class="flex-1 bg-green-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-green-700 focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105"
+                        >
+                            <i class="fas fa-save mr-2"></i>Simpan Produk
+                        </button>
+                        <button
+                            type="button"
+                            id="deleteBtn"
+                            class="hidden bg-red-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-red-700 focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-all duration-200"
+                        >
+                            <i class="fas fa-trash mr-2"></i>Hapus
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg p-8 max-w-2xl w-full max-h-96 overflow-y-auto">
+                <h3 class="text-2xl font-bold mb-6">Keranjang Belanja</h3>
+                <div id="cartItems" class="space-y-4">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                <div class="mt-6 pt-6 border-t">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-lg font-semibold">Total:</span>
+                        <span id="cartTotal" class="text-2xl font-bold text-green-600">Rp 0</span>
+                    </div>
+                    <button id="checkoutBtn" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition">
+                        <i class="fas fa-credit-card mr-2"></i>Checkout
+                    </button>
+                </div>
+                <button id="closeCartModal" class="mt-4 text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i> Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-lg hidden z-50 max-w-sm">
+        <p id="toastMessage"></p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="font-bold mb-4">Toko Buah Online</h3>
+                    <p class="text-gray-400">Buah segar berkualitas tinggi dengan pengiriman cepat.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Menu</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Beranda</a></li>
+                        <li><a href="products.html" class="text-gray-400 hover:text-white transition">Produk</a></li>
+                        <li><a href="login.html" class="text-gray-400 hover:text-white transition">Login</a></li>
+                        <li><a href="admin-setup.html" class="text-gray-400 hover:text-white transition">Admin Setup</a></li>
+                        <li><a href="firebase-test.html" class="text-gray-400 hover:text-white transition">Firebase Test</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Bantuan</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Kontak</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Pengiriman</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Ikuti Kami</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Toko Buah Online. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+
+    <script>
+        // Sample products data
+        const sampleProducts = [
+            {
+                id: '1',
+                name: 'Apel Fuji',
+                category: 'lokal',
+                price: 25000,
+                stock: 45,
+                description: 'Apel Fuji segar dari perkebunan lokal. Rasanya manis dan renyah dengan tekstur yang juicy.',
+                image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400',
+                rating: 4.8
+            },
+            {
+                id: '2',
+                name: 'Pisang Cavendish',
+                category: 'lokal',
+                price: 15000,
+                stock: 60,
+                description: 'Pisang Cavendish premium dengan rasa manis alami. Sempurna untuk camilan sehari-hari.',
+                image: 'https://images.unsplash.com/photo-1571771019784-3ff35f4f4277?w=400',
+                rating: 4.6
+            },
+            {
+                id: '3',
+                name: 'Jeruk Mandarin',
+                category: 'lokal',
+                price: 20000,
+                stock: 35,
+                description: 'Jeruk mandarin import dengan kulit mudah dikupas dan rasa yang sangat manis.',
+                image: 'https://images.unsplash.com/photo-1557800636-894a64c1696f?w=400',
+                rating: 4.7
+            },
+            {
+                id: '4',
+                name: 'Kiwi Hijau',
+                category: 'import',
+                price: 35000,
+                stock: 25,
+                description: 'Kiwi hijau premium dari Selandia Baru. Kaya akan vitamin C dan antioksidan.',
+                image: 'https://images.unsplash.com/photo-1585059895524-72359e06133a?w=400',
+                rating: 4.9
+            },
+            {
+                id: '5',
+                name: 'Strawberry Segar',
+                category: 'import',
+                price: 45000,
+                stock: 20,
+                description: 'Strawberry segar dari perkebunan organik. Manis dan juicy, sempurna untuk dessert.',
+                image: 'https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?w=400',
+                rating: 4.8
+            },
+            {
+                id: '6',
+                name: 'Buah Naga Merah',
+                category: 'lokal',
+                price: 18000,
+                stock: 30,
+                description: 'Buah naga merah dengan daging yang manis dan banyak biji hitam yang kaya nutrisi.',
+                image: 'https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=400',
+                rating: 4.5
+            },
+            {
+                id: '7',
+                name: 'Anggur Hijau',
+                category: 'import',
+                price: 55000,
+                stock: 15,
+                description: 'Anggur hijau tanpa biji dari California. Manis dan renyah dengan rasa yang unik.',
+                image: 'https://images.unsplash.com/photo-1537640538966-79f36943f303?w=400',
+                rating: 4.7
+            },
+            {
+                id: '8',
+                name: 'Paket Buah Mix',
+                category: 'paket',
+                price: 75000,
+                stock: 12,
+                description: 'Paket hemat berisi berbagai macam buah segar: apel, jeruk, pisang, dan anggur.',
+                image: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=400',
+                rating: 4.6
+            }
+        ];
+
+        // DOM elements
+        let products = [...sampleProducts];
+        let filteredProducts = [...products];
+        let currentUser = null;
+        let isAdmin = false;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            setupEventListeners();
+            checkAuthState();
+            loadProducts();
+        });
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Search and filters
+            document.getElementById('searchInput').addEventListener('input', filterProducts);
+            document.getElementById('categoryFilter').addEventListener('change', filterProducts);
+            document.getElementById('sortFilter').addEventListener('change', sortProducts);
+
+            // Modals
+            document.getElementById('cartBtn').addEventListener('click', () => showModal('cartModal'));
+            document.getElementById('closeCartModal').addEventListener('click', () => hideModal('cartModal'));
+            document.getElementById('closeProductModal').addEventListener('click', () => hideModal('productModal'));
+            document.getElementById('closeProductFormModal').addEventListener('click', () => hideModal('productFormModal'));
+
+            // Admin functions
+            document.getElementById('adminBtn').addEventListener('click', () => showModal('productFormModal'));
+            document.getElementById('productForm').addEventListener('submit', handleProductSubmit);
+            document.getElementById('deleteBtn').addEventListener('click', handleProductDelete);
+            document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+
+            // Modal outside click
+            document.getElementById('cartModal').addEventListener('click', (e) => {
+                if (e.target === document.getElementById('cartModal')) hideModal('cartModal');
+            });
+            document.getElementById('productModal').addEventListener('click', (e) => {
+                if (e.target === document.getElementById('productModal')) hideModal('productModal');
+            });
+            document.getElementById('productFormModal').addEventListener('click', (e) => {
+                if (e.target === document.getElementById('productFormModal')) hideModal('productFormModal');
+            });
+        }
+
+        // Check authentication state
+        function checkAuthState() {
+            auth.onAuthStateChanged((user) => {
+                currentUser = user;
+                if (user) {
+                    // Check if user is admin (you can implement role-based access here)
+                    isAdmin = user.email === 'admin@tokobuah.com' || user.uid === 'admin123';
+
+                    document.getElementById('loginBtn').classList.add('hidden');
+                    document.getElementById('userMenu').classList.remove('hidden');
+                    document.getElementById('userName').textContent = user.displayName || user.email;
+
+                    if (isAdmin) {
+                        document.getElementById('adminBtn').classList.remove('hidden');
+                    }
+                } else {
+                    document.getElementById('loginBtn').classList.remove('hidden');
+                    document.getElementById('userMenu').classList.add('hidden');
+                    document.getElementById('adminBtn').classList.add('hidden');
+                    isAdmin = false;
+                }
+            });
+        }
+
+        // Load products
+        function loadProducts() {
+            const grid = document.getElementById('productsGrid');
+            const loading = document.getElementById('loading');
+            const count = document.getElementById('productCount');
+
+            loading.classList.remove('hidden');
+            grid.innerHTML = '';
+
+            setTimeout(() => {
+                filteredProducts.forEach(product => {
+                    const productCard = createProductCard(product);
+                    grid.appendChild(productCard);
+                });
+
+                loading.classList.add('hidden');
+                count.textContent = `${filteredProducts.length} produk ditemukan`;
+            }, 500);
+        }
+
+        // Create product card
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-all duration-300 transform hover:scale-105 animate-fade-in';
+            card.innerHTML = `
+                <div class="relative">
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover">
+                    ${isAdmin ? `
+                        <div class="absolute top-2 right-2 flex space-x-1">
+                            <button onclick="editProduct('${product.id}')" class="bg-blue-500 text-white p-2 rounded-full hover:bg-blue-600 transition">
+                                <i class="fas fa-edit text-sm"></i>
+                            </button>
+                        </div>
+                    ` : ''}
+                    <div class="absolute top-2 left-2">
+                        <span class="bg-green-500 text-white px-2 py-1 rounded-full text-xs font-semibold">
+                            ${getCategoryName(product.category)}
+                        </span>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-2">${product.name}</h3>
+                    <p class="text-gray-600 text-sm mb-3 line-clamp-2">${product.description}</p>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-2xl font-bold text-green-600">Rp ${product.price.toLocaleString()}</span>
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <span class="text-sm text-gray-600">${product.rating}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">Stok: ${product.stock}</span>
+                        <button onclick="viewProduct('${product.id}')" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition">
+                            <i class="fas fa-eye mr-1"></i>Lihat
+                        </button>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        // Get category name
+        function getCategoryName(category) {
+            const categories = {
+                'lokal': 'Lokal',
+                'import': 'Import',
+                'potong': 'Potong',
+                'jus': 'Jus',
+                'paket': 'Paket'
+            };
+            return categories[category] || category;
+        }
+
+        // Filter products
+        function filterProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const categoryFilter = document.getElementById('categoryFilter').value;
+
+            filteredProducts = products.filter(product => {
+                const matchesSearch = product.name.toLowerCase().includes(searchTerm) ||
+                                    product.description.toLowerCase().includes(searchTerm);
+                const matchesCategory = !categoryFilter || product.category === categoryFilter;
+                return matchesSearch && matchesCategory;
+            });
+
+            sortProducts();
+            loadProducts();
+        }
+
+        // Sort products
+        function sortProducts() {
+            const sortBy = document.getElementById('sortFilter').value;
+
+            filteredProducts.sort((a, b) => {
+                switch (sortBy) {
+                    case 'price-low':
+                        return a.price - b.price;
+                    case 'price-high':
+                        return b.price - a.price;
+                    case 'rating':
+                        return b.rating - a.rating;
+                    default:
+                        return a.name.localeCompare(b.name);
+                }
+            });
+
+            loadProducts();
+        }
+
+        // View product details
+        function viewProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const modal = document.getElementById('productModal');
+            const details = document.getElementById('productDetails');
+
+            details.innerHTML = `
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <img src="${product.image}" alt="${product.name}" class="w-full rounded-lg">
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-bold mb-4">${product.name}</h2>
+                        <p class="text-gray-600 mb-4">${product.description}</p>
+                        <div class="mb-4">
+                            <span class="text-3xl font-bold text-green-600">Rp ${product.price.toLocaleString()}</span>
+                        </div>
+                        <div class="mb-4">
+                            <span class="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">
+                                ${getCategoryName(product.category)}
+                            </span>
+                        </div>
+                        <div class="mb-6">
+                            <p class="text-sm text-gray-600">Stok tersedia: ${product.stock}</p>
+                            <div class="flex items-center mt-2">
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <span class="font-semibold">${product.rating}</span>
+                                <span class="text-gray-500 ml-1">(Rating)</span>
+                            </div>
+                        </div>
+                        <div class="flex space-x-4">
+                            <button onclick="addToCart('${product.id}')" class="flex-1 bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition">
+                                <i class="fas fa-cart-plus mr-2"></i>Tambah ke Keranjang
+                            </button>
+                            <button onclick="buyNow('${product.id}')" class="bg-orange-600 text-white py-3 px-6 rounded-lg hover:bg-orange-700 transition">
+                                <i class="fas fa-bolt mr-2"></i>Beli Sekarang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            showModal('productModal');
+        }
+
+        // Edit product (Admin only)
+        function editProduct(productId) {
+            if (!isAdmin) return;
+
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('modalTitle').textContent = 'Edit Produk';
+            document.getElementById('productId').value = product.id;
+            document.getElementById('productName').value = product.name;
+            document.getElementById('productCategory').value = product.category;
+            document.getElementById('productPrice').value = product.price;
+            document.getElementById('productStock').value = product.stock;
+            document.getElementById('productDescription').value = product.description;
+            document.getElementById('productImage').value = product.image;
+
+            document.getElementById('deleteBtn').classList.remove('hidden');
+            showModal('productFormModal');
+        }
+
+        // Handle product form submit
+        async function handleProductSubmit(e) {
+            e.preventDefault();
+            if (!isAdmin) return;
+
+            const formData = new FormData(e.target);
+            const productData = {
+                id: formData.get('id') || Date.now().toString(),
+                name: formData.get('name'),
+                category: formData.get('category'),
+                price: parseInt(formData.get('price')),
+                stock: parseInt(formData.get('stock')),
+                description: formData.get('description'),
+                image: formData.get('image') || 'https://images.unsplash.com/photo-1571771019784-3ff35f4f4277?w=400',
+                rating: 4.5
+            };
+
+            const existingIndex = products.findIndex(p => p.id === productData.id);
+            if (existingIndex >= 0) {
+                products[existingIndex] = productData;
+                showToast('Produk berhasil diperbarui!');
+            } else {
+                products.push(productData);
+                showToast('Produk berhasil ditambahkan!');
+            }
+
+            filteredProducts = [...products];
+            loadProducts();
+            hideModal('productFormModal');
+            resetProductForm();
+        }
+
+        // Handle product delete
+        function handleProductDelete() {
+            if (!isAdmin) return;
+
+            const productId = document.getElementById('productId').value;
+            if (!productId) return;
+
+            if (confirm('Apakah Anda yakin ingin menghapus produk ini?')) {
+                products = products.filter(p => p.id !== productId);
+                filteredProducts = [...products];
+                loadProducts();
+                hideModal('productFormModal');
+                showToast('Produk berhasil dihapus!');
+            }
+        }
+
+        // Reset product form
+        function resetProductForm() {
+            document.getElementById('productForm').reset();
+            document.getElementById('productId').value = '';
+            document.getElementById('modalTitle').textContent = 'Tambah Produk Baru';
+            document.getElementById('deleteBtn').classList.add('hidden');
+        }
+
+        // Add to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            // Simple cart implementation (you can enhance this)
+            showToast(`${product.name} ditambahkan ke keranjang!`);
+        }
+
+        // Buy now
+        function buyNow(productId) {
+            if (!currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            showToast(`Memproses pembelian ${product.name}...`);
+        }
+
+        // Handle logout
+        function handleLogout() {
+            auth.signOut().then(() => {
+                showToast('Berhasil keluar!');
+                window.location.href = 'index.html';
+            });
+        }
+
+        // Modal functions
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+
+        function hideModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+            if (modalId === 'productFormModal') {
+                resetProductForm();
+            }
+        }
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+
+        // Global functions for onclick handlers
+        window.viewProduct = viewProduct;
+        window.editProduct = editProduct;
+        window.addToCart = addToCart;
+        window.buyNow = buyNow;
+    </script>
+</body>
+</html>

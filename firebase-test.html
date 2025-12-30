@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Connection Test - Toko Buah Online</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-lg p-8">
+            <h1 class="text-3xl font-bold text-center mb-8 text-green-600">
+                <i class="fas fa-leaf mr-2"></i>Firebase Connection Test
+            </h1>
+
+            <div class="space-y-6">
+                <!-- Firebase Config Status -->
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <h3 class="font-semibold mb-2">🔧 Firebase Configuration</h3>
+                    <div id="configStatus" class="text-sm">
+                        <p class="text-yellow-600">Checking configuration...</p>
+                    </div>
+                </div>
+
+                <!-- Authentication Test -->
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <h3 class="font-semibold mb-2">🔐 Authentication Test</h3>
+                    <div id="authStatus" class="text-sm">
+                        <p class="text-yellow-600">Testing authentication...</p>
+                    </div>
+                    <div class="mt-3 space-x-2">
+                        <button id="testGoogleAuth" class="bg-red-500 text-white px-4 py-2 rounded text-sm hover:bg-red-600">
+                            <i class="fab fa-google mr-1"></i>Test Google Auth
+                        </button>
+                        <button id="testAnonymousAuth" class="bg-gray-500 text-white px-4 py-2 rounded text-sm hover:bg-gray-600">
+                            <i class="fas fa-user-secret mr-1"></i>Test Anonymous Auth
+                        </button>
+                        <button id="logoutBtn" class="bg-gray-400 text-white px-4 py-2 rounded text-sm hover:bg-gray-500 hidden">
+                            <i class="fas fa-sign-out-alt mr-1"></i>Logout
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Firestore Test -->
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <h3 class="font-semibold mb-2">🗄️ Firestore Database Test</h3>
+                    <div id="firestoreStatus" class="text-sm">
+                        <p class="text-yellow-600">Testing database connection...</p>
+                    </div>
+                    <div class="mt-3 space-x-2">
+                        <button id="testReadProducts" class="bg-blue-500 text-white px-4 py-2 rounded text-sm hover:bg-blue-600">
+                            <i class="fas fa-eye mr-1"></i>Test Read Products
+                        </button>
+                        <button id="testWriteOrder" class="bg-green-500 text-white px-4 py-2 rounded text-sm hover:bg-green-600">
+                            <i class="fas fa-plus mr-1"></i>Test Write Order
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Test Results -->
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <h3 class="font-semibold mb-2">📊 Test Results</h3>
+                    <div id="testResults" class="text-sm space-y-1">
+                        <p>Run tests above to see results...</p>
+                    </div>
+                </div>
+
+                <!-- Console Output -->
+                <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm">
+                    <h3 class="font-semibold mb-2 text-white">💻 Console Output</h3>
+                    <div id="consoleOutput" class="max-h-40 overflow-y-auto">
+                        Firebase test initialized...<br>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center">
+                <a href="index.html" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+                    <i class="fas fa-arrow-left mr-2"></i>Back to Main App
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="font-bold mb-4">Toko Buah Online</h3>
+                    <p class="text-gray-400">Buah segar berkualitas tinggi dengan pengiriman cepat.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Menu</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Beranda</a></li>
+                        <li><a href="products.html" class="text-gray-400 hover:text-white transition">Produk</a></li>
+                        <li><a href="login.html" class="text-gray-400 hover:text-white transition">Login</a></li>
+                        <li><a href="admin-setup.html" class="text-gray-400 hover:text-white transition">Admin Setup</a></li>
+                        <li><a href="firebase-test.html" class="text-gray-400 hover:text-white transition">Firebase Test</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Bantuan</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Kontak</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Pengiriman</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Ikuti Kami</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Toko Buah Online. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+
+    <script>
+        // Test results tracking
+        let testResults = [];
+        let currentUser = null;
+
+        // DOM elements
+        const configStatus = document.getElementById('configStatus');
+        const authStatus = document.getElementById('authStatus');
+        const firestoreStatus = document.getElementById('firestoreStatus');
+        const testResultsDiv = document.getElementById('testResults');
+        const consoleOutput = document.getElementById('consoleOutput');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        // Initialize tests
+        document.addEventListener('DOMContentLoaded', () => {
+            logToConsole('Firebase test page loaded');
+            checkFirebaseConfig();
+            setupAuthListener();
+            setupEventListeners();
+        });
+
+        // Check Firebase configuration
+        function checkFirebaseConfig() {
+            try {
+                if (typeof firebase !== 'undefined' && firebase.apps.length > 0) {
+                    const config = firebase.app().options;
+                    configStatus.innerHTML = `
+                        <p class="text-green-600">✅ Firebase initialized successfully</p>
+                        <p class="text-xs text-gray-600 mt-1">
+                            Project: ${config.projectId}<br>
+                            Auth Domain: ${config.authDomain}
+                        </p>
+                    `;
+                    addTestResult('✅ Firebase Config', 'Valid configuration loaded');
+                    logToConsole('Firebase config validated');
+                } else {
+                    configStatus.innerHTML = '<p class="text-red-600">❌ Firebase not initialized</p>';
+                    addTestResult('❌ Firebase Config', 'Configuration not loaded');
+                    logToConsole('Firebase config error');
+                }
+            } catch (error) {
+                configStatus.innerHTML = `<p class="text-red-600">❌ Config error: ${error.message}</p>`;
+                addTestResult('❌ Firebase Config', error.message);
+                logToConsole('Config error: ' + error.message);
+            }
+        }
+
+        // Setup authentication listener
+        function setupAuthListener() {
+            auth.onAuthStateChanged((user) => {
+                currentUser = user;
+                if (user) {
+                    authStatus.innerHTML = `
+                        <p class="text-green-600">✅ User authenticated</p>
+                        <p class="text-xs text-gray-600 mt-1">
+                            Name: ${user.displayName || 'Anonymous'}<br>
+                            Email: ${user.email || 'N/A'}<br>
+                            UID: ${user.uid.substring(0, 8)}...
+                        </p>
+                    `;
+                    logoutBtn.classList.remove('hidden');
+                    addTestResult('✅ Authentication', 'User logged in successfully');
+                    logToConsole('User authenticated: ' + (user.displayName || user.email || 'Anonymous'));
+                } else {
+                    authStatus.innerHTML = '<p class="text-blue-600">ℹ️ No user authenticated</p>';
+                    logoutBtn.classList.add('hidden');
+                    logToConsole('No user authenticated');
+                }
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Authentication tests
+            document.getElementById('testGoogleAuth').addEventListener('click', testGoogleAuth);
+            document.getElementById('testAnonymousAuth').addEventListener('click', testAnonymousAuth);
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                auth.signOut();
+                addTestResult('✅ Logout', 'User logged out successfully');
+            });
+
+            // Firestore tests
+            document.getElementById('testReadProducts').addEventListener('click', testReadProducts);
+            document.getElementById('testWriteOrder').addEventListener('click', testWriteOrder);
+        }
+
+        // Test Google Authentication
+        async function testGoogleAuth() {
+            try {
+                logToConsole('Testing Google authentication...');
+                const provider = new firebase.auth.GoogleAuthProvider();
+                await auth.signInWithPopup(provider);
+                addTestResult('✅ Google Auth', 'Google sign-in successful');
+            } catch (error) {
+                addTestResult('❌ Google Auth', error.message);
+                logToConsole('Google auth error: ' + error.message);
+            }
+        }
+
+        // Test Anonymous Authentication
+        async function testAnonymousAuth() {
+            try {
+                logToConsole('Testing anonymous authentication...');
+                await auth.signInAnonymously();
+                addTestResult('✅ Anonymous Auth', 'Anonymous sign-in successful');
+            } catch (error) {
+                addTestResult('❌ Anonymous Auth', error.message);
+                logToConsole('Anonymous auth error: ' + error.message);
+            }
+        }
+
+        // Test reading products from Firestore
+        async function testReadProducts() {
+            try {
+                logToConsole('Testing Firestore read...');
+                const querySnapshot = await db.collection('products').limit(1).get();
+
+                if (!querySnapshot.empty) {
+                    firestoreStatus.innerHTML = `
+                        <p class="text-green-600">✅ Firestore read successful</p>
+                        <p class="text-xs text-gray-600 mt-1">
+                            Found ${querySnapshot.size} product(s)
+                        </p>
+                    `;
+                    addTestResult('✅ Firestore Read', `Successfully read ${querySnapshot.size} products`);
+                } else {
+                    firestoreStatus.innerHTML = `
+                        <p class="text-yellow-600">⚠️ Firestore read successful but no products found</p>
+                        <p class="text-xs text-gray-600 mt-1">
+                            Database is empty - add some products first
+                        </p>
+                    `;
+                    addTestResult('⚠️ Firestore Read', 'Database empty - no products found');
+                }
+                logToConsole('Firestore read test completed');
+            } catch (error) {
+                firestoreStatus.innerHTML = `<p class="text-red-600">❌ Firestore read failed: ${error.message}</p>`;
+                addTestResult('❌ Firestore Read', error.message);
+                logToConsole('Firestore read error: ' + error.message);
+            }
+        }
+
+        // Test writing order to Firestore
+        async function testWriteOrder() {
+            if (!currentUser) {
+                addTestResult('❌ Firestore Write', 'Must be authenticated to write');
+                logToConsole('Write test failed: not authenticated');
+                return;
+            }
+
+            try {
+                logToConsole('Testing Firestore write...');
+                const testOrder = {
+                    userId: currentUser.uid,
+                    items: [{ name: 'Test Fruit', quantity: 1, price: 10000 }],
+                    total: 10000,
+                    status: 'test',
+                    createdAt: new Date(),
+                    testOrder: true // Mark as test order
+                };
+
+                const docRef = await db.collection('orders').add(testOrder);
+
+                firestoreStatus.innerHTML = `
+                    <p class="text-green-600">✅ Firestore write successful</p>
+                    <p class="text-xs text-gray-600 mt-1">
+                        Order ID: ${docRef.id}
+                    </p>
+                `;
+                addTestResult('✅ Firestore Write', `Order created with ID: ${docRef.id}`);
+                logToConsole('Firestore write test completed: ' + docRef.id);
+            } catch (error) {
+                firestoreStatus.innerHTML = `<p class="text-red-600">❌ Firestore write failed: ${error.message}</p>`;
+                addTestResult('❌ Firestore Write', error.message);
+                logToConsole('Firestore write error: ' + error.message);
+            }
+        }
+
+        // Add test result
+        function addTestResult(test, result) {
+            testResults.push({ test, result, timestamp: new Date() });
+            updateTestResults();
+        }
+
+        // Update test results display
+        function updateTestResults() {
+            testResultsDiv.innerHTML = testResults.map(result =>
+                `<p class="${result.result.includes('✅') ? 'text-green-600' :
+                           result.result.includes('❌') ? 'text-red-600' :
+                           result.result.includes('⚠️') ? 'text-yellow-600' : 'text-blue-600'}">
+                    ${result.test}: ${result.result}
+                </p>`
+            ).join('');
+        }
+
+        // Log to console output
+        function logToConsole(message) {
+            const timestamp = new Date().toLocaleTimeString();
+            consoleOutput.innerHTML += `[${timestamp}] ${message}<br>`;
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+            console.log(message);
+        }
+
+        // Global error handler
+        window.addEventListener('error', (event) => {
+            logToConsole('Global error: ' + event.error.message);
+            addTestResult('❌ Global Error', event.error.message);
+        });
+
+        // Firebase error handler
+        window.addEventListener('unhandledrejection', (event) => {
+            logToConsole('Unhandled promise rejection: ' + event.reason);
+            addTestResult('❌ Unhandled Error', event.reason);
+        });
+    </script>
+</body>
+</html>

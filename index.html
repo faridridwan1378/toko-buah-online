@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Buah Online - Buah Segar Berkualitas Premium</title>
+    <meta name="description" content="Toko buah online terpercaya dengan pengiriman fresh daily. Buah lokal dan import berkualitas tinggi dengan harga terbaik.">
+    <meta name="keywords" content="toko buah online, buah segar, buah lokal, buah import, delivery buah">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'bounce-subtle': 'bounceSubtle 2s infinite',
+                        'pulse-green': 'pulseGreen 2s infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounceSubtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        @keyframes pulseGreen {
+            0%, 100% { background-color: rgb(34, 197, 94); }
+            50% { background-color: rgb(22, 163, 74); }
+        }
+        .animate-fade-in { animation: fadeIn 0.5s ease-in-out; }
+        .animate-slide-up { animation: slideUp 0.6s ease-out; }
+        .animate-bounce-subtle { animation: bounceSubtle 2s infinite; }
+        .animate-pulse-green { animation: pulseGreen 2s infinite; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-emerald-50 font-sans min-h-screen">
+    <!-- Header -->
+    <header class="fresh-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-leaf text-2xl"></i>
+                    <h1 class="text-2xl font-bold">Toko Buah Online</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#home" class="hover:text-green-200 transition">Beranda</a>
+                    <a href="products.html" class="hover:text-green-200 transition">Produk</a>
+                    <a href="#categories" class="hover:text-green-200 transition">Kategori</a>
+                    <a href="#subscription" class="hover:text-green-200 transition">Langganan</a>
+                    <a href="#analytics" class="hover:text-green-200 transition">Analytics</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <button id="cartBtn" class="relative">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </button>
+                    <a href="login.html" class="bg-white text-green-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition inline-block">
+                        <i class="fas fa-user mr-2"></i>Masuk
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative py-20 fresh-bg text-white overflow-hidden">
+        <div class="absolute inset-0 bg-black bg-opacity-20"></div>
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <div class="animate-fade-in">
+                <h2 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                    Buah Segar <span class="text-yellow-300">Premium</span><br>
+                    Langsung dari Kebun
+                </h2>
+                <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto opacity-90">
+                    Nikmati kesegaran buah berkualitas tinggi dengan pengiriman cepat dan garansi kesegaran 100%
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mb-8">
+                    <button class="bg-white text-green-600 px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition transform hover:scale-105 shadow-lg animate-bounce-subtle">
+                        <i class="fas fa-shopping-bag mr-2"></i>Belanja Sekarang
+                    </button>
+                    <button class="border-2 border-white text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-green-600 transition transform hover:scale-105">
+                        <i class="fas fa-play-circle mr-2"></i>Lihat Video
+                    </button>
+                </div>
+                <div class="flex justify-center items-center space-x-8 text-sm opacity-75">
+                    <div class="flex items-center">
+                        <i class="fas fa-shipping-fast mr-2"></i>
+                        <span>Pengiriman Cepat</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-shield-alt mr-2"></i>
+                        <span>Garansi Kesegaran</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-star mr-2"></i>
+                        <span>Kualitas Premium</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Floating elements -->
+        <div class="absolute top-10 left-10 animate-bounce-subtle opacity-20">
+            <i class="fas fa-apple-alt text-6xl"></i>
+        </div>
+        <div class="absolute bottom-10 right-10 animate-bounce-subtle opacity-20" style="animation-delay: 1s;">
+            <i class="fas fa-lemon text-6xl"></i>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold mb-4">Mengapa Memilih Kami?</h3>
+                <p class="text-gray-600 max-w-2xl mx-auto">Kami berkomitmen memberikan pengalaman berbelanja buah online terbaik dengan standar kualitas tertinggi</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-6 rounded-lg hover:shadow-lg transition animate-slide-up">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-seedling text-3xl text-green-600"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-2">100% Organik</h4>
+                    <p class="text-gray-600">Semua buah kami berasal dari petani terpercaya dengan standar organik</p>
+                </div>
+                <div class="text-center p-6 rounded-lg hover:shadow-lg transition animate-slide-up" style="animation-delay: 0.2s;">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-truck text-3xl text-blue-600"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-2">Pengiriman Cepat</h4>
+                    <p class="text-gray-600">Layanan pengiriman dalam 2-4 jam untuk area Jabodetabek</p>
+                </div>
+                <div class="text-center p-6 rounded-lg hover:shadow-lg transition animate-slide-up" style="animation-delay: 0.4s;">
+                    <div class="bg-orange-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-award text-3xl text-orange-600"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-2">Garansi Kesegaran</h4>
+                    <p class="text-gray-600">Garansi 100% uang kembali jika buah tidak segar saat diterima</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-gradient-to-r from-green-600 to-emerald-600 text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="animate-pulse-green">
+                    <div class="text-4xl font-bold mb-2">10K+</div>
+                    <div class="text-green-100">Pelanggan Puas</div>
+                </div>
+                <div class="animate-pulse-green" style="animation-delay: 0.2s;">
+                    <div class="text-4xl font-bold mb-2">500+</div>
+                    <div class="text-green-100">Varietas Buah</div>
+                </div>
+                <div class="animate-pulse-green" style="animation-delay: 0.4s;">
+                    <div class="text-4xl font-bold mb-2">24/7</div>
+                    <div class="text-green-100">Layanan Support</div>
+                </div>
+                <div class="animate-pulse-green" style="animation-delay: 0.6s;">
+                    <div class="text-4xl font-bold mb-2">4.9★</div>
+                    <div class="text-green-100">Rating Pelanggan</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl font-bold text-center mb-12">Kategori Buah</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                <div class="category-card bg-green-50 p-6 rounded-lg text-center hover:shadow-lg transition">
+                    <i class="fas fa-apple-alt text-4xl text-green-600 mb-4"></i>
+                    <h4 class="font-semibold">Buah Lokal</h4>
+                    <p class="text-sm text-gray-600">Apel, Jeruk, Pisang, dll</p>
+                </div>
+                <div class="category-card bg-blue-50 p-6 rounded-lg text-center hover:shadow-lg transition">
+                    <i class="fas fa-globe text-4xl text-blue-600 mb-4"></i>
+                    <h4 class="font-semibold">Buah Import</h4>
+                    <p class="text-sm text-gray-600">Kiwi, Berry, Anggur, dll</p>
+                </div>
+                <div class="category-card bg-orange-50 p-6 rounded-lg text-center hover:shadow-lg transition">
+                    <i class="fas fa-utensils text-4xl text-orange-600 mb-4"></i>
+                    <h4 class="font-semibold">Buah Potong</h4>
+                    <p class="text-sm text-gray-600">Salad buah, fruit bowl</p>
+                </div>
+                <div class="category-card bg-purple-50 p-6 rounded-lg text-center hover:shadow-lg transition">
+                    <i class="fas fa-glass-whiskey text-4xl text-purple-600 mb-4"></i>
+                    <h4 class="font-semibold">Jus Buah</h4>
+                    <p class="text-sm text-gray-600">Fresh juice, smoothies</p>
+                </div>
+                <div class="category-card bg-yellow-50 p-6 rounded-lg text-center hover:shadow-lg transition">
+                    <i class="fas fa-box text-4xl text-yellow-600 mb-4"></i>
+                    <h4 class="font-semibold">Paket Hemat</h4>
+                    <p class="text-sm text-gray-600">Mix buah, family pack</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl font-bold text-center mb-12">Produk Unggulan</h3>
+            <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Subscription Section -->
+    <section id="subscription" class="py-16 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-3xl font-bold mb-8">Langganan Buah Mingguan</h3>
+            <p class="text-lg mb-8">Dapatkan buah segar setiap minggu dengan harga spesial</p>
+            <button id="subscribeBtn" class="bg-green-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-700 transition">
+                <i class="fas fa-calendar-alt mr-2"></i>Daftar Langganan
+            </button>
+        </div>
+    </section>
+
+    <!-- Analytics Dashboard (Admin Only) -->
+    <section id="analytics" class="py-16 bg-gray-100 hidden">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl font-bold text-center mb-12">Dashboard Analytics</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h4 class="font-semibold mb-2">Pesanan Hari Ini</h4>
+                    <p id="todayOrders" class="text-2xl font-bold text-green-600">0</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h4 class="font-semibold mb-2">Buah Terlaris</h4>
+                    <p id="topFruit" class="text-2xl font-bold text-blue-600">-</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h4 class="font-semibold mb-2">Tingkat Kesegaran</h4>
+                    <p id="freshnessRate" class="text-2xl font-bold text-orange-600">95%</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <!-- Auth Modal -->
+    <div id="authModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg p-8 max-w-md w-full">
+                <h3 class="text-2xl font-bold mb-6 text-center">Masuk ke Akun</h3>
+                <div class="space-y-4">
+                    <button id="googleLogin" class="w-full bg-red-500 text-white py-3 rounded-lg hover:bg-red-600 transition">
+                        <i class="fab fa-google mr-2"></i>Masuk dengan Google
+                    </button>
+                    <button id="emailLogin" class="w-full bg-blue-500 text-white py-3 rounded-lg hover:bg-blue-600 transition">
+                        <i class="fas fa-envelope mr-2"></i>Masuk dengan Email
+                    </button>
+                    <button id="anonymousLogin" class="w-full bg-gray-500 text-white py-3 rounded-lg hover:bg-gray-600 transition">
+                        <i class="fas fa-user-secret mr-2"></i>Masuk sebagai Tamu
+                    </button>
+                </div>
+                <button id="closeAuthModal" class="mt-6 text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i> Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg p-8 max-w-2xl w-full max-h-96 overflow-y-auto">
+                <h3 class="text-2xl font-bold mb-6">Keranjang Belanja</h3>
+                <div id="cartItems" class="space-y-4">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                <div class="mt-6 pt-6 border-t">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-lg font-semibold">Total:</span>
+                        <span id="cartTotal" class="text-2xl font-bold text-green-600">Rp 0</span>
+                    </div>
+                    <button id="checkoutBtn" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition">
+                        <i class="fas fa-credit-card mr-2"></i>Checkout
+                    </button>
+                </div>
+                <button id="closeCartModal" class="mt-4 text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i> Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg p-8 max-w-lg w-full">
+                <div id="productDetails">
+                    <!-- Product details will be loaded here -->
+                </div>
+                <button id="closeProductModal" class="mt-6 text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i> Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subscription Modal -->
+    <div id="subscriptionModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg p-8 max-w-md w-full">
+                <h3 class="text-2xl font-bold mb-6 text-center">Daftar Langganan Buah</h3>
+                <form id="subscriptionForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Paket Langganan</label>
+                        <select id="subscriptionPackage" class="w-full p-3 border rounded-lg">
+                            <option value="weekly">Mingguan - Rp 150.000</option>
+                            <option value="biweekly">2 Minggu - Rp 280.000</option>
+                            <option value="monthly">Bulanan - Rp 550.000</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Preferensi Buah</label>
+                        <textarea id="fruitPreferences" placeholder="Apel, Jeruk, Pisang..." class="w-full p-3 border rounded-lg" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition">
+                        <i class="fas fa-paper-plane mr-2"></i>Daftar Sekarang
+                    </button>
+                </form>
+                <button id="closeSubscriptionModal" class="mt-6 text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i> Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg p-8 max-w-md w-full">
+                <h3 class="text-2xl font-bold mb-6 text-center">Checkout</h3>
+                <form id="checkoutForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Alamat Pengiriman</label>
+                        <textarea id="deliveryAddress" placeholder="Masukkan alamat lengkap..." class="w-full p-3 border rounded-lg" rows="3" required></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Metode Pembayaran</label>
+                        <select id="paymentMethod" class="w-full p-3 border rounded-lg" required>
+                            <option value="cod">Bayar di Tempat (COD)</option>
+                            <option value="transfer">Transfer Bank</option>
+                            <option value="ewallet">E-Wallet</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Catatan Tambahan</label>
+                        <textarea id="orderNotes" placeholder="Instruksi khusus..." class="w-full p-3 border rounded-lg" rows="2"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition">
+                        <i class="fas fa-check mr-2"></i>Konfirmasi Pesanan
+                    </button>
+                </form>
+                <button id="closeCheckoutModal" class="mt-6 text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i> Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-lg hidden z-50">
+        <p id="toastMessage"></p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="font-bold mb-4">Toko Buah Online</h3>
+                    <p class="text-gray-400">Buah segar berkualitas tinggi dengan pengiriman cepat.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Menu</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Beranda</a></li>
+                        <li><a href="products.html" class="text-gray-400 hover:text-white transition">Produk</a></li>
+                        <li><a href="login.html" class="text-gray-400 hover:text-white transition">Login</a></li>
+                        <li><a href="admin-setup.html" class="text-gray-400 hover:text-white transition">Admin Setup</a></li>
+                        <li><a href="firebase-test.html" class="text-gray-400 hover:text-white transition">Firebase Test</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Bantuan</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Kontak</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Pengiriman</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Ikuti Kami</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Toko Buah Online. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

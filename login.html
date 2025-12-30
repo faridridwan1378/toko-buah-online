@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk - Toko Buah Online</title>
+    <meta name="description" content="Masuk ke akun Toko Buah Online untuk pengalaman berbelanja terbaik">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-in-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'bounce-subtle': 'bounceSubtle 2s infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounceSubtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-fade-in { animation: fadeIn 0.6s ease-in-out; }
+        .animate-slide-up { animation: slideUp 0.8s ease-out; }
+        .animate-bounce-subtle { animation: bounceSubtle 2s infinite; }
+
+        .login-bg {
+            background: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
+        }
+
+        .form-container {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-emerald-50 min-h-screen font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center space-x-2 text-green-600 hover:text-green-700 transition">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    <span>Kembali ke Beranda</span>
+                </a>
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-leaf text-2xl text-green-600"></i>
+                    <h1 class="text-xl font-bold text-gray-800">Toko Buah Online</h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Section -->
+    <section class="min-h-screen flex items-center justify-center py-12 px-4">
+        <div class="max-w-md w-full space-y-8">
+            <!-- Welcome Text -->
+            <div class="text-center animate-fade-in">
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">Selamat Datang Kembali</h2>
+                <p class="text-gray-600">Masuk ke akun Anda untuk melanjutkan berbelanja</p>
+            </div>
+
+            <!-- Login Form Container -->
+            <div class="form-container rounded-2xl shadow-2xl p-8 animate-slide-up">
+                <!-- Error Message -->
+                <div id="errorMessage" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6">
+                    <div class="flex items-center">
+                        <i class="fas fa-exclamation-circle mr-2"></i>
+                        <span id="errorText"></span>
+                    </div>
+                </div>
+
+                <!-- Success Message -->
+                <div id="successMessage" class="hidden bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg mb-6">
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        <span id="successText"></span>
+                    </div>
+                </div>
+
+                <!-- Login Tabs -->
+                <div class="flex mb-6 bg-gray-100 rounded-lg p-1">
+                    <button id="emailTab" class="flex-1 py-2 px-4 rounded-md text-sm font-medium transition-all duration-200 bg-white text-green-600 shadow-sm">
+                        <i class="fas fa-envelope mr-1"></i>Email
+                    </button>
+                    <button id="googleTab" class="flex-1 py-2 px-4 rounded-md text-sm font-medium transition-all duration-200 text-gray-600 hover:text-gray-800">
+                        <i class="fab fa-google mr-1"></i>Google
+                    </button>
+                </div>
+
+                <!-- Email Login Form -->
+                <div id="emailForm" class="space-y-6">
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-envelope mr-1 text-green-600"></i>Alamat Email
+                        </label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200"
+                            placeholder="nama@email.com"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-lock mr-1 text-green-600"></i>Kata Sandi
+                        </label>
+                        <div class="relative">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                required
+                                class="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200"
+                                placeholder="Masukkan kata sandi"
+                            >
+                            <button type="button" id="togglePassword" class="absolute right-3 top-3 text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center">
+                            <input type="checkbox" id="rememberMe" class="rounded border-gray-300 text-green-600 focus:ring-green-500">
+                            <span class="ml-2 text-sm text-gray-600">Ingat saya</span>
+                        </label>
+                        <a href="#" class="text-sm text-green-600 hover:text-green-700 font-medium">
+                            Lupa kata sandi?
+                        </a>
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="emailLoginBtn"
+                        class="w-full bg-green-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-green-700 focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105"
+                    >
+                        <i class="fas fa-sign-in-alt mr-2"></i>Masuk
+                    </button>
+                </div>
+
+                <!-- Google Login Form -->
+                <div id="googleForm" class="hidden space-y-6">
+                    <div class="text-center">
+                        <p class="text-gray-600 mb-6">Masuk dengan akun Google Anda untuk kemudahan dan keamanan</p>
+
+                        <button
+                            type="button"
+                            id="googleLoginBtn"
+                            class="w-full bg-white border-2 border-gray-300 text-gray-700 py-3 px-4 rounded-lg font-semibold hover:bg-gray-50 hover:border-gray-400 focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105 flex items-center justify-center"
+                        >
+                            <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" class="w-5 h-5 mr-3">
+                            Masuk dengan Google
+                        </button>
+                    </div>
+
+                    <div class="relative">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-gray-300"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-2 bg-white text-gray-500">atau</span>
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="guestLoginBtn"
+                        class="w-full bg-gray-100 text-gray-700 py-3 px-4 rounded-lg font-semibold hover:bg-gray-200 focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-all duration-200"
+                    >
+                        <i class="fas fa-user mr-2"></i>Masuk sebagai Tamu
+                    </button>
+                </div>
+
+                <!-- Register Link -->
+                <div class="mt-6 text-center">
+                    <p class="text-gray-600">
+                        Belum punya akun?
+                        <button id="registerLink" class="text-green-600 hover:text-green-700 font-semibold ml-1">
+                            Daftar sekarang
+                        </button>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="grid grid-cols-3 gap-4 mt-8 text-center animate-fade-in" style="animation-delay: 0.3s;">
+                <div class="bg-white rounded-lg p-4 shadow-sm">
+                    <i class="fas fa-shield-alt text-2xl text-green-600 mb-2"></i>
+                    <p class="text-xs text-gray-600">Aman & Terpercaya</p>
+                </div>
+                <div class="bg-white rounded-lg p-4 shadow-sm">
+                    <i class="fas fa-clock text-2xl text-blue-600 mb-2"></i>
+                    <p class="text-xs text-gray-600">Login Cepat</p>
+                </div>
+                <div class="bg-white rounded-lg p-4 shadow-sm">
+                    <i class="fas fa-mobile-alt text-2xl text-purple-600 mb-2"></i>
+                    <p class="text-xs text-gray-600">Mobile Friendly</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl p-8 max-w-md w-full max-h-[90vh] overflow-y-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-900">Daftar Akun Baru</h3>
+                    <button id="closeRegisterModal" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+
+                <form id="registerForm" class="space-y-4">
+                    <div>
+                        <label for="registerName" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-user mr-1 text-green-600"></i>Nama Lengkap
+                        </label>
+                        <input
+                            type="text"
+                            id="registerName"
+                            name="name"
+                            required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200"
+                            placeholder="Masukkan nama lengkap"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="registerEmail" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-envelope mr-1 text-green-600"></i>Alamat Email
+                        </label>
+                        <input
+                            type="email"
+                            id="registerEmail"
+                            name="email"
+                            required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200"
+                            placeholder="nama@email.com"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="registerPassword" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-lock mr-1 text-green-600"></i>Kata Sandi
+                        </label>
+                        <input
+                            type="password"
+                            id="registerPassword"
+                            name="password"
+                            required
+                            minlength="6"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200"
+                            placeholder="Minimal 6 karakter"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="registerConfirmPassword" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-lock mr-1 text-green-600"></i>Konfirmasi Kata Sandi
+                        </label>
+                        <input
+                            type="password"
+                            id="registerConfirmPassword"
+                            name="confirmPassword"
+                            required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200"
+                            placeholder="Ulangi kata sandi"
+                        >
+                    </div>
+
+                    <div class="flex items-start">
+                        <input type="checkbox" id="agreeTerms" required class="mt-1 rounded border-gray-300 text-green-600 focus:ring-green-500">
+                        <label for="agreeTerms" class="ml-2 text-sm text-gray-600">
+                            Saya setuju dengan <a href="#" class="text-green-600 hover:text-green-700">Syarat & Ketentuan</a> dan <a href="#" class="text-green-600 hover:text-green-700">Kebijakan Privasi</a>
+                        </label>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="w-full bg-green-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-green-700 focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105"
+                    >
+                        <i class="fas fa-user-plus mr-2"></i>Daftar Akun
+                    </button>
+                </form>
+
+                <div class="mt-6 text-center">
+                    <p class="text-gray-600">
+                        Sudah punya akun?
+                        <button id="backToLogin" class="text-green-600 hover:text-green-700 font-semibold ml-1">
+                            Masuk di sini
+                        </button>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-lg hidden z-50 max-w-sm">
+        <p id="toastMessage"></p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="font-bold mb-4">Toko Buah Online</h3>
+                    <p class="text-gray-400">Buah segar berkualitas tinggi dengan pengiriman cepat.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Menu</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Beranda</a></li>
+                        <li><a href="products.html" class="text-gray-400 hover:text-white transition">Produk</a></li>
+                        <li><a href="login.html" class="text-gray-400 hover:text-white transition">Login</a></li>
+                        <li><a href="admin-setup.html" class="text-gray-400 hover:text-white transition">Admin Setup</a></li>
+                        <li><a href="firebase-test.html" class="text-gray-400 hover:text-white transition">Firebase Test</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Bantuan</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Kontak</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Pengiriman</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Ikuti Kami</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Toko Buah Online. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+
+    <script>
+        // DOM elements
+        const emailTab = document.getElementById('emailTab');
+        const googleTab = document.getElementById('googleTab');
+        const emailForm = document.getElementById('emailForm');
+        const googleForm = document.getElementById('googleForm');
+        const emailLoginBtn = document.getElementById('emailLoginBtn');
+        const googleLoginBtn = document.getElementById('googleLoginBtn');
+        const guestLoginBtn = document.getElementById('guestLoginBtn');
+        const registerLink = document.getElementById('registerLink');
+        const registerModal = document.getElementById('registerModal');
+        const closeRegisterModal = document.getElementById('closeRegisterModal');
+        const backToLogin = document.getElementById('backToLogin');
+        const registerForm = document.getElementById('registerForm');
+        const togglePassword = document.getElementById('togglePassword');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            setupTabSwitching();
+            setupEventListeners();
+            checkAuthState();
+        });
+
+        // Tab switching
+        function setupTabSwitching() {
+            emailTab.addEventListener('click', () => {
+                emailTab.classList.add('bg-white', 'text-green-600', 'shadow-sm');
+                emailTab.classList.remove('text-gray-600');
+                googleTab.classList.remove('bg-white', 'text-green-600', 'shadow-sm');
+                googleTab.classList.add('text-gray-600');
+                emailForm.classList.remove('hidden');
+                googleForm.classList.add('hidden');
+                hideMessages();
+            });
+
+            googleTab.addEventListener('click', () => {
+                googleTab.classList.add('bg-white', 'text-green-600', 'shadow-sm');
+                googleTab.classList.remove('text-gray-600');
+                emailTab.classList.remove('bg-white', 'text-green-600', 'shadow-sm');
+                emailTab.classList.add('text-gray-600');
+                googleForm.classList.remove('hidden');
+                emailForm.classList.add('hidden');
+                hideMessages();
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Email login
+            emailLoginBtn.addEventListener('click', handleEmailLogin);
+
+            // Google login
+            googleLoginBtn.addEventListener('click', handleGoogleLogin);
+
+            // Guest login
+            guestLoginBtn.addEventListener('click', handleGuestLogin);
+
+            // Register modal
+            registerLink.addEventListener('click', () => showModal(registerModal));
+            closeRegisterModal.addEventListener('click', () => hideModal(registerModal));
+            backToLogin.addEventListener('click', () => hideModal(registerModal));
+
+            // Register form
+            registerForm.addEventListener('submit', handleRegister);
+
+            // Password toggle
+            togglePassword.addEventListener('click', togglePasswordVisibility);
+
+            // Close modal on outside click
+            registerModal.addEventListener('click', (e) => {
+                if (e.target === registerModal) hideModal(registerModal);
+            });
+
+            // Enter key support
+            document.getElementById('email').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') handleEmailLogin();
+            });
+            document.getElementById('password').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') handleEmailLogin();
+            });
+        }
+
+        // Check authentication state
+        function checkAuthState() {
+            auth.onAuthStateChanged((user) => {
+                if (user) {
+                    // User is signed in, redirect to main page
+                    showSuccess('Login berhasil! Mengalihkan...');
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1500);
+                }
+            });
+        }
+
+        // Handle email login
+        async function handleEmailLogin() {
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            if (!email || !password) {
+                showError('Mohon isi email dan kata sandi');
+                return;
+            }
+
+            if (!isValidEmail(email)) {
+                showError('Format email tidak valid');
+                return;
+            }
+
+            try {
+                showLoading(emailLoginBtn, 'Sedang masuk...');
+                await auth.signInWithEmailAndPassword(email, password);
+                showSuccess('Login berhasil!');
+            } catch (error) {
+                handleAuthError(error);
+            } finally {
+                hideLoading(emailLoginBtn, 'Masuk');
+            }
+        }
+
+        // Handle Google login
+        async function handleGoogleLogin() {
+            try {
+                showLoading(googleLoginBtn, 'Menghubungkan Google...');
+                const provider = new firebase.auth.GoogleAuthProvider();
+                provider.addScope('email');
+                provider.addScope('profile');
+                await auth.signInWithPopup(provider);
+                showSuccess('Login dengan Google berhasil!');
+            } catch (error) {
+                handleAuthError(error);
+            } finally {
+                hideLoading(googleLoginBtn, 'Masuk dengan Google');
+            }
+        }
+
+        // Handle guest login
+        async function handleGuestLogin() {
+            try {
+                showLoading(guestLoginBtn, 'Masuk sebagai tamu...');
+                await auth.signInAnonymously();
+                showSuccess('Berhasil masuk sebagai tamu!');
+            } catch (error) {
+                handleAuthError(error);
+            } finally {
+                hideLoading(guestLoginBtn, 'Masuk sebagai Tamu');
+            }
+        }
+
+        // Handle registration
+        async function handleRegister(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('registerName').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+
+            if (!name || !email || !password || !confirmPassword) {
+                showError('Mohon isi semua field');
+                return;
+            }
+
+            if (!isValidEmail(email)) {
+                showError('Format email tidak valid');
+                return;
+            }
+
+            if (password.length < 6) {
+                showError('Kata sandi minimal 6 karakter');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showError('Konfirmasi kata sandi tidak cocok');
+                return;
+            }
+
+            try {
+                showLoading(registerForm.querySelector('button[type="submit"]'), 'Mendaftarkan akun...');
+                const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+                await userCredential.user.updateProfile({ displayName: name });
+                showSuccess('Akun berhasil dibuat! Selamat datang!');
+                hideModal(registerModal);
+            } catch (error) {
+                handleAuthError(error);
+            } finally {
+                hideLoading(registerForm.querySelector('button[type="submit"]'), 'Daftar Akun');
+            }
+        }
+
+        // Handle authentication errors
+        function handleAuthError(error) {
+            let message = 'Terjadi kesalahan. Silakan coba lagi.';
+
+            switch (error.code) {
+                case 'auth/user-not-found':
+                    message = 'Email tidak terdaftar. Silakan daftar akun baru.';
+                    break;
+                case 'auth/wrong-password':
+                    message = 'Kata sandi salah. Silakan coba lagi.';
+                    break;
+                case 'auth/invalid-email':
+                    message = 'Format email tidak valid.';
+                    break;
+                case 'auth/email-already-in-use':
+                    message = 'Email sudah terdaftar. Silakan masuk atau gunakan email lain.';
+                    break;
+                case 'auth/weak-password':
+                    message = 'Kata sandi terlalu lemah. Gunakan minimal 6 karakter.';
+                    break;
+                case 'auth/popup-closed-by-user':
+                    message = 'Login dibatalkan. Silakan coba lagi.';
+                    break;
+                case 'auth/popup-blocked':
+                    message = 'Popup diblokir browser. Izinkan popup dan coba lagi.';
+                    break;
+                case 'auth/network-request-failed':
+                    message = 'Koneksi internet bermasalah. Periksa koneksi Anda.';
+                    break;
+            }
+
+            showError(message);
+        }
+
+        // Utility functions
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('password');
+            const icon = togglePassword.querySelector('i');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        function showLoading(button, text) {
+            button.disabled = true;
+            button.innerHTML = `<i class="fas fa-spinner fa-spin mr-2"></i>${text}`;
+        }
+
+        function hideLoading(button, text) {
+            button.disabled = false;
+            button.innerHTML = text;
+        }
+
+        function showError(message) {
+            errorMessage.classList.remove('hidden');
+            successMessage.classList.add('hidden');
+            document.getElementById('errorText').textContent = message;
+        }
+
+        function showSuccess(message) {
+            successMessage.classList.remove('hidden');
+            errorMessage.classList.add('hidden');
+            document.getElementById('successText').textContent = message;
+        }
+
+        function hideMessages() {
+            errorMessage.classList.add('hidden');
+            successMessage.classList.add('hidden');
+        }
+
+        function showModal(modal) {
+            modal.classList.remove('hidden');
+        }
+
+        function hideModal(modal) {
+            modal.classList.add('hidden');
+        }
+
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+
+        // Global error handler
+        window.addEventListener('error', (event) => {
+            console.error('Global error:', event.error);
+            showError('Terjadi kesalahan sistem. Silakan refresh halaman.');
+        });
+    </script>
+</body>
+</html>
